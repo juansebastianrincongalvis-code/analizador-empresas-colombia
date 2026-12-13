@@ -1,5 +1,5 @@
 
-from src.finanzas.matematicas import valor_futuro, valor_presente
+from src.finanzas.matematicas import valor_futuro, valor_presente, valor_presente_flujos
 
 def test_valor_futuro():
     # Ejercicio1: $5.000.000 al 1% mensual por 24 meses
@@ -23,9 +23,16 @@ def test_valor_presente():
     assert abs(resultado - 10_176_991.15) < 0.01
 
 
+def test_valor_presente_flujos():
+    # Flujos = [3000000, 4000000, 5000000] con tasa de 12% -> 9.426.248,18
+    flujos = [3_000_000, 4_000_000, 5_000_000]
+    resultado = valor_presente_flujos(flujos, 0.12)
+    assert abs(resultado - 9_426_248.18) < 0.01
+
 if __name__=="__main__":
     test_valor_presente()
     test_valor_futuro()
+    test_valor_presente_flujos()
     print("Todas las pruebas pasaron")
 
 
