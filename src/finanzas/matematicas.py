@@ -9,6 +9,7 @@ def valor_futuro(vp, tasa, periodos):
     """
     return vp * (1 + tasa) ** periodos
 
+
 def valor_presente(vf, tasa, periodos):
     """calcula valor presente
     vf: lo que recibiras en el futuro
