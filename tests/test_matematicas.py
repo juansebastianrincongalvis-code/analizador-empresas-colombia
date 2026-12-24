@@ -1,5 +1,5 @@
 
-from src.finanzas.matematicas import valor_futuro, valor_presente, valor_presente_flujos
+from src.finanzas.matematicas import valor_futuro, valor_presente, valor_presente_flujos, tasa_periodica, efectiva_anual, nominal_a_efectiva, efectiva_a_periodica
 
 def test_valor_futuro():
     # Ejercicio1: $5.000.000 al 1% mensual por 24 meses
@@ -28,12 +28,62 @@ def test_valor_presente_flujos():
     flujos = [3_000_000, 4_000_000, 5_000_000]
     resultado = valor_presente_flujos(flujos, 0.12)
     assert abs(resultado - 9_426_248.18) < 0.01
+    
+def test_tasa_periodica():
+    ## 0.24, 12 y debe dar 0.02
+    resultado = tasa_periodica(0.24, 12)
+    assert abs(resultado - 0.02) < 0.0001
+    
+    
+def test_efectiva_anual():
+    ## 0.02, 12 y debe dar 0.268242
+    resultado = efectiva_anual(0.02, 12)
+    assert abs(resultado - 0.268242) < 0.0001
+    
+    
+def test_efectiva_a_periodica():
+    ## 0.18, 12 y debe dar 0.013888
+    resultado = efectiva_a_periodica(0.18, 12)
+    assert abs(resultado - 0.013888) < 0.0001
+    
+    
+def test_nominal_a_efectiva():
+    ## 0.24, 12 y debe dar 0.268242
+    resultado = nominal_a_efectiva(0.24, 12)
+    assert abs(resultado - 0.268242) < 0.0001
+    
+    
+def test_nominal_a_efectiva():
+    ## 0.22, 12 y debe dar 0.243597
+    resultado = nominal_a_efectiva(0.22, 12)
+    assert abs(resultado - 0.243597) < 0.0001
+    
+    
+def test_nominal_a_efectiva():
+    ## 0.096, 4 y debe dar 0.099512
+    resultado1 = nominal_a_efectiva(0.096, 4)
+    assert abs(resultado1 - 0.099512) < 0.0001
+    
+    resultado2 = nominal_a_efectiva(0.22, 12)
+    assert abs(resultado2 - 0.243597) < 0.0001
+    
+    resultado3 = nominal_a_efectiva(0.24, 12)
+    assert abs(resultado3 - 0.268242) < 0.0001
+
 
 if __name__=="__main__":
     test_valor_presente()
     test_valor_futuro()
     test_valor_presente_flujos()
+    test_tasa_periodica()
+    test_efectiva_a_periodica()
+    test_efectiva_anual()
+    test_nominal_a_efectiva()
     print("Todas las pruebas pasaron")
+    
+    
+    
+
 
 
 

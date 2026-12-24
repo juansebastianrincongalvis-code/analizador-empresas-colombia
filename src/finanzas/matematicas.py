@@ -30,3 +30,28 @@ def valor_presente_flujos(flujos, tasa):
     return total
 
 
+def tasa_periodica(nominal, periodos_por_anio):
+    """Convierte tasa nominal anual en tasa periodica
+    nominal: tasa nominal anual en decimal (24% = 0.24)
+    """
+    return nominal / periodos_por_anio
+
+
+def efectiva_anual(i_periodica, periodos_por_anio):
+    """recibe una tasa periodica proveniente de una tasa nominal y devuelve la tasa efectiva anual EA
+    """
+    return (1+i_periodica)**(periodos_por_anio)-1
+
+
+def efectiva_a_periodica(ea, periodos_por_anio):
+    """recibe una tasa efectiva anual y un numero de periodos y devuelve la tasa efectiva de cada periodo"""
+    return (1+ea)**(1/periodos_por_anio)-1
+
+
+def nominal_a_efectiva(nominal, periodos_por_anio):
+    """Recibe una tasa nominal y un numero de periodos y devuelve la tasa efectiva anual EA"""
+    i = tasa_periodica(nominal, periodos_por_anio)
+    return efectiva_anual(i, periodos_por_anio)
+
+
+
